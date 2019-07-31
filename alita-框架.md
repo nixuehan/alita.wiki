@@ -6,7 +6,9 @@
 
 main.php
 
-`<?php
+`
+<?php
+
 use Alita\Request;
 use Alita\Response;
 
@@ -16,7 +18,9 @@ $app = new Alita\App();
 
 //定义了一个 get 方法
 $app->GET("#^/ping$#",function (Request $request,Response $response) {
+
         return "就那么简单的启动了";
+
 });
 
 $app->Run();
