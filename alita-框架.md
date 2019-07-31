@@ -78,7 +78,7 @@ $app->DELETE("#^/ping$#",function (Request $request,Response $response) {
 });
 ```
 
-### $_GET  $_POST
+## $_GET  $_POST
 
 Request 代表 HTTP请求对象
 Response 代表 HTTP输出对象
