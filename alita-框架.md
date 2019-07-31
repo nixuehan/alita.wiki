@@ -87,6 +87,14 @@ Response 代表 HTTP输出对象
 
 ### 常用操作
 
+```$request->server()  //返回 $_SERVER```
+```$request->server('path_info') //返回 $_SERVER['path_info']```
+
+
+```$request->input()  //返回 $_GET + $_POST```
+```$_request->input('id')``` 
+
+
 ```$response->abort('中断输出')```
 
 ```$response->end('正常输出');```
