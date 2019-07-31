@@ -22,10 +22,10 @@ $app->GET("#^/ping$#",function (Request $request,Response $response) {
 $app->Run();
 `
 在控制台运行
-php main.php
+`php main.php`
 
 输出如下：
-
+`
 root@ec65ab54b6bb:/workdir/test# php mini.php 
 
    .--,       .--,
@@ -42,5 +42,6 @@ root@ec65ab54b6bb:/workdir/test# php mini.php
     (((__) (__)))    山穷水尽疑无路 柳暗花明又一村
 
 Alita Server Alpha.0.0.4 Started ....
+`
 
 
