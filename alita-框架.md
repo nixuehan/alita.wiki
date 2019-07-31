@@ -562,3 +562,31 @@ $app->prod(true);
 //获取目前运行环境
 $app->getMode() == 'dev'
 
+
+# 全局对象定义和获取
+
+main.php
+
+```
+$app->Service([
+    'Cache' => function() {
+        return new stdClass();
+    },
+]);
+```
+
+也可以
+
+```
+$app->Service([
+    'Cache' => \Application\Service\Cache::class,
+]);
+```
+
+定义以后， 就可以在 其他地方随意调用了，对象生命周期是一个http周期
+
+```
+$cache = Service::Request();
+```
+
+
