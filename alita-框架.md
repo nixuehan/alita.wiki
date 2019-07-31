@@ -378,3 +378,149 @@ class Home extends BaseController
 [{"player_id":2,"avatar":"sdfasdfasdfasdf.jpg","player_name":"\u8bf4\u7684","openid":"023JSdQ51AiWRS1R5uS51kMpQ51JSdQu","gender":0,"create_time":1563349887},{"player_id":6,"avatar":"asdfads","player_name":"ddsd","openid":"2323","gender":1,"create_time":1564241772}]
 
 ```
+
+## 中间件
+
+```
+<?php
+require (__DIR__ . "/vendor/autoload.php");
+
+$app = new Alita\App([
+    'project_root' => __DIR__
+]);
+
+//定义中间件
+$app->middleware([
+    "log" => function(\Alita\Request $request,\Alita\Response $response) {
+        $request->set("token",sha1(time()));
+    },
+
+    //除了用匿名函数定义外，还可以直接使用类名
+    'cache' => \Application\Middleware\Cache::class
+]);
+
+//定义中间件类别
+$app->process([
+    //系统级
+    "system" => ['log'],
+]);
+
+$app->setting(function () {
+    return [
+        'mysql' => [
+            'host'        => 'mysql',
+            'port'        => '3306',
+            'user'        => 'root',
+            'password'    => '1',
+            'database'    => 'wanda',
+            'timeout'     => 10,
+            'charset'     => 'utf8mb4',
+            'strict_type' => true,
+            'fetch_mode'  => true,
+        ],
+    ];
+});
+
+$app->Run();
+
+```
+
+中间件分  系统级 和 路由级。
+系统级，是每一个http 都会调用，而路由级主要是 命中路由规则之后，立刻调用
+
+中间件除了用匿名函数定义外，还可以直接使用类名.这样我们可以把中间件统一放在一个目录下
+
+### 项目目录结构
+----Application
+
+--------Controllers
+
+--------------Home.php
+
+--------Models
+
+--------------Home.php
+
+--------Route
+
+--------------v1.0.1.php
+
+--------------v1.0.2.php
+
+--------Middleware
+
+--------------Cache.php
+
+----vendor
+
+----main.php
+
+
+在Application 目录里建了一个 Middleware 目录 用来放中间件
+
+Cache.php
+
+```
+<?php
+namespace Application\Middleware;
+
+USE Alita\Middleware;
+use Alita\Request;
+use Alita\Response;
+
+class Cache implements Middleware
+{
+    //中间件必须要实现  handle方法哦
+    public function handle(Request $request,Response $response)
+    {
+        $request->set("myName","阿丽塔");
+    }
+}
+```
+
+main.php
+里 我们要配置一下 这个中间件是什么类型的  路由级还是系统级
+
+```
+<?php
+require (__DIR__ . "/vendor/autoload.php");
+
+$app = new Alita\App([
+    'project_root' => __DIR__
+]);
+
+//定义中间件
+$app->middleware([
+    "log" => function(\Alita\Request $request,\Alita\Response $response) {
+        $request->set("token",sha1(time()));
+    },
+
+    'cache' => \Application\Middleware\Cache::class
+]);
+
+$app->process([
+    //系统级
+    "system" => ['log','cache'],
+]);
+
+$app->setting(function () {
+    return [
+        'mysql' => [
+            'host'        => 'mysql',
+            'port'        => '3306',
+            'user'        => 'root',
+            'password'    => '1',
+            'database'    => 'wanda',
+            'timeout'     => 10,
+            'charset'     => 'utf8mb4',
+            'strict_type' => true,
+            'fetch_mode'  => true,
+        ],
+    ];
+});
+
+$app->Run();
+
+```
+
+
