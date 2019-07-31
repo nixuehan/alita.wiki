@@ -78,3 +78,20 @@ $app->DELETE("#^/ping$#",function (Request $request,Response $response) {
 });
 ```
 
+对于大一点的项目，可能我们需要定制的东西就稍微多一点了，下面我们来完整的介绍
+如果想更换端口
+```
+$app = new Alita\App([
+    'project_root' => __DIR__, // * 设置项目根目录。
+
+    // 下面的swoole 请参照 swoole 的详细介绍
+    // https://wiki.swoole.com/wiki/page/14.html
+    // https://wiki.swoole.com/wiki/page/13.html
+    'server' => [
+        'host' => '',
+        'port' => 9521,
+        'daemonize'             => false,
+        'dispatch_mode'         => 3,
+    ]
+]);
+```
