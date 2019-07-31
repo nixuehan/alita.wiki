@@ -31,9 +31,11 @@ $app->Run();
 ```Alita Server Alpha.0.0.4 Started ....```
 
 
+swoole 默认监听 本地地址的9521端口
+
 然后我们请求下
 ```
-yehuiming$ curl http://127.0.0.1/ping
+yehuiming$ curl http://127.0.0.1:9521/ping
 就那么简单的启动了
 ```
 
@@ -48,7 +50,7 @@ $app->GET("#^/ping/(\d+)$#",function (Request $request,Response $response,$id) {
 GET() 里面是我们的正则公式 ，利用正则分组分配 (\d+) 来捕获我们需要的URL上的参数，然后通过 匿名函数 参数 $id 来进行输出
 
 ```
-yehuiming$ curl http://127.0.0.1/ping/999
+yehuiming$ curl http://127.0.0.1:9521/ping/999
 999
 ```
 
