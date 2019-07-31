@@ -155,10 +155,48 @@ $app->startInitialize(function () {
 
 ## 控制器和业务模型
 
-项目目录
+### 项目目录结构
 ----Application
+
 --------Controllers
+
 --------Models
+
 --------Route
+
 ----vendor
+
 ----main.php
+
+按照上面结构。我们新建  Application 目录 然后在里面 建我们自己的 控制器目录 Controllers 和 业务模型目录 Models 和 路由规则目录。
+
+main.php
+
+```
+<?php
+//先引入 composer的autoload.php
+require (__DIR__ . "/vendor/autoload.php");
+
+$app = new Alita\App([
+    'project_root' => __DIR__
+]);
+
+$app->Run();
+
+```
+
+然后我们修改一下 composer.json
+
+把我们Application目录 加入composer的 psr-4里。这一步很重要。否则会提示找不到 控制器的哦。
+还不懂 composer  psr-4的  先去学习一下 
+
+[composer psr-4](https://getcomposer.org/doc/04-schema.md#psr-4)
+
+```
+    "autoload": {
+      "psr-4": {
+        "Application\\": "Application"
+      }
+    },
+```
+
