@@ -159,13 +159,17 @@ $app->startInitialize(function () {
 ----Application
 
 --------Controllers
+
 --------------Home.php
 
 --------Models
+
 --------------Home.php
 
 --------Route
+
 --------------v1.0.1.php
+
 --------------v1.0.2.php
 
 ----vendor
@@ -202,5 +206,66 @@ $app->Run();
         "Application\\": "Application"
       }
     },
+```
+
+
+控制器 Home.php
+```
+<?php
+namespace Application\Controllers;
+
+use Alita\BaseController;
+
+class Home extends BaseController
+{
+    public function index()
+    {
+        $home = new \Application\Models\Home();
+        return $home->test();
+    }
+
+    public function profile()
+    {
+        return 'profile';
+    }
+}
+```
+
+模型 Home.php
+
+```
+<?php
+namespace Application\Models;
+
+use Alita\BaseModel;
+
+class Home extends BaseModel
+{
+
+    public function test()
+    {
+        return "module";
+    }
+}
+```
+
+路由文件 v1.0.1.php
+
+```
+<?php
+//路由规则
+return [
+    "#^GET /$#" => 'home@index',
+];
+```
+
+路由文件 v1.0.2.php
+
+```
+<?php
+//路由规则
+return [
+    "#^GET /home/profile/(\d+)$#" => 'home@profile',
+];
 ```
 
