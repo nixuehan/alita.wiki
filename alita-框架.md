@@ -1,14 +1,13 @@
 首先项目根目录 composer 来安装 Alita 框架
 
-`composer require nixuehan/alita`
+```composer require nixuehan/alita```
 
 然后在项目根目录写下面这段代码：
 
 main.php
 
-`
+```
 <?php
-
 use Alita\Request;
 use Alita\Response;
 
@@ -16,18 +15,39 @@ require (__DIR__ . "/vendor/autoload.php");
 
 $app = new Alita\App();
 
-//定义了一个 get 方法
 $app->GET("#^/ping$#",function (Request $request,Response $response) {
-
-        return "就那么简单的启动了";
-
+    return "就那么简单的启动了";
 });
 
 $app->Run();
-`
+
+
+```
 在控制台运行
 `php main.php`
 
 输出如下：
 
-Alita Server Alpha.0.0.4 Started ....
+```Alita Server Alpha.0.0.4 Started ....```
+
+
+然后我们请求下
+```
+yehuiming$ curl http://127.0.0.1/ping
+就那么简单的启动了
+```
+
+带参数
+```
+$app->GET("#^/ping/(\d+)$#",function (Request $request,Response $response,$id) {
+    return $id;
+//    return "就那么简单的启动了";
+});
+```
+
+GET() 里面是我们的正则公式 ，利用正则分组分配 (\d+) 来捕获我们需要的URL上的参数，然后通过 匿名函数 参数 $id 来进行输出
+
+```
+yehuiming$ curl http://127.0.0.1/ping/999
+999
+```
