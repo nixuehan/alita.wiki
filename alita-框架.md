@@ -92,7 +92,7 @@ Response 代表 HTTP输出对象
 
 
 ```$request->input()  //返回 $_GET + $_POST```
-```$_request->input('id')``` 
+```$_request->input('id',0)  // 0 是默认值```  
 
 
 ```$response->abort('中断输出')```
