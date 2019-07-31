@@ -478,6 +478,8 @@ class Cache implements Middleware
 }
 ```
 
+### 在中间件里， $request->set() 设置要传递到下一个中间件的值   $request->get() 获取
+
 main.php
 里 我们要配置一下 这个中间件是什么类型的  路由级还是系统级
 
@@ -523,4 +525,32 @@ $app->Run();
 
 ```
 
+我们还可以调整下，让 Cache 中间件 成 路由级 ，把他设置在 home@index 
 
+```
+$app->process([
+    //系统级
+    "system" => ['log','cache'],
+
+    //路由级
+    "route" => [
+        //只在这个路由上应用
+        'cache' => [
+            'home@index'
+        ],
+
+        //所有路由都调用， 和系统级类似
+        'cache' => '*', //所有路由
+
+        //只对这路由有效
+        'cache' => [
+            'only' => ['home@index'],
+        ],
+        
+        //除了这个路由之外
+        'cache' => [
+            'except' => ['home@index'],
+        ]
+    ]
+]);
+```
