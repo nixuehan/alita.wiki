@@ -80,10 +80,24 @@ $app->DELETE("#^/ping$#",function (Request $request,Response $response) {
 });
 ```
 
-## $_GET  $_POST
-
 Request 代表 HTTP请求对象
 Response 代表 HTTP输出对象
+
+这两个对象包含了我们很多常用的方法.... 
+
+常用操作
+
+$response->abort('中断输出')
+
+$response->end('正常输出');
+
+$response->json(['a'=>33]); //输出json
+
+$response->redirect("http://www.baidu.com");
+
+## $_GET  $_POST
+
+
 
 比如  curl http://127.0.0.1/ping?id=6666
 
