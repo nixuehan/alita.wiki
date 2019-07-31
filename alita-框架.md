@@ -317,3 +317,63 @@ $app->setting(function () {
 
 $app->Run();
 ```
+
+连接上数据库后。 我们修改一下 模型 Home.php
+
+```
+<?php
+namespace Application\Models;
+
+use Alita\BaseModel;
+
+class Home extends BaseModel
+{
+
+    public function test()
+    {
+        return "hello alita ~~";
+    }
+
+    //新加的方法，从数据库查询
+    public function getPlayer()
+    {
+        return $this->db->table('player')
+            ->where('player_id = ?',[6])
+            ->and('gender = ?',[1])
+            ->or('player_id = ?',[2])
+            ->find();
+    }
+}
+```
+
+控制器Home.php里调用
+
+```
+<?php
+namespace Application\Controllers;
+
+use Alita\BaseController;
+
+class Home extends BaseController
+{
+    public function index()
+    {
+
+    }
+
+
+    public function profile()
+    {
+        $profile = new \Application\Models\Home();
+
+        return $profile->getPlayer();
+    }
+}
+```
+
+最后输出：
+
+```
+[{"player_id":2,"avatar":"sdfasdfasdfasdf.jpg","player_name":"\u8bf4\u7684","openid":"023JSdQ51AiWRS1R5uS51kMpQ51JSdQu","gender":0,"create_time":1563349887},{"player_id":6,"avatar":"asdfads","player_name":"ddsd","openid":"2323","gender":1,"create_time":1564241772}]
+
+```
