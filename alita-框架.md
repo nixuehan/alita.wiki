@@ -105,6 +105,7 @@ Response 代表 HTTP输出对象
 
 ```$response->redirect("http://www.baidu.com",301); //301跳转```
 
+```return ['a' => 1,'b' => 2]; //直接return 数组  那么会自动转成json输出```
 
 ## $_GET  $_POST
 
