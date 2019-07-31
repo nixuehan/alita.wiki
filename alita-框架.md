@@ -94,4 +94,13 @@ $app = new Alita\App([
         'dispatch_mode'         => 3,
     ]
 ]);
+
+//一些启动初始化工作 可以在这里做，看自己业务需求，不是必须的
+$app->startInitialize(function () {
+    //启动初始化
+    date_default_timezone_set("Asia/Shanghai");
+});
+
 ```
+
+
