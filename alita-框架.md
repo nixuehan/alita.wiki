@@ -284,3 +284,36 @@ curl http://127.0.0.1/home/profile/222
 
 输出 hello alita ~~
 
+## Mysql
+
+alita框架内置了一个基于 swoole mysql异步客户端的简单的orm 。当然你可以可以composer其他好用的orm
+
+```
+<?php
+require (__DIR__ . "/vendor/autoload.php");
+
+$app = new Alita\App([
+    'project_root' => __DIR__
+]);
+
+//当设置了mysql的信息后， 会自动创建 mysql连接池。
+//连接池 使用的是 [connection-pool](https://packagist.org/packages/open-smf/connection-pool) 库  稳当靠谱
+
+$app->setting(function () {
+    return [
+        'mysql' => [
+            'host'        => 'mysql',
+            'port'        => '3306',
+            'user'        => 'root',
+            'password'    => '1',
+            'database'    => 'wanda',
+            'timeout'     => 10,
+            'charset'     => 'utf8mb4',
+            'strict_type' => true,
+            'fetch_mode'  => true,
+        ],
+    ];
+});
+
+$app->Run();
+```
