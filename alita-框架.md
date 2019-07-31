@@ -226,7 +226,7 @@ class Home extends BaseController
 
     public function profile()
     {
-        return 'profile';
+        return 'hello alita ~~';
     }
 }
 ```
@@ -268,4 +268,19 @@ return [
     "#^GET /home/profile/(\d+)$#" => 'home@profile',
 ];
 ```
+
+
+好了  控制器  模型   路由  都写完了
+
+然后启动 服务   
+
+php main.php
+
+请求一下
+```
+curl http://127.0.0.1/home/profile/222
+
+```
+
+输出 hello alita ~~
 
