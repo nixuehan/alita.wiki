@@ -1,4 +1,5 @@
 ## 快速启动 alita
+
 首先项目根目录 composer 来安装 Alita 框架
 
 ```composer require nixuehan/alita```
@@ -96,13 +97,16 @@ $app->GET("#^/ping$#",function (Request $request,Response $response) {
 
 $_GET 和 $_POST 统一使用 $request->input 来获取
 
+
 ## alita服务设置
 
 对于大一点的项目。
 可能我们需要定制的东西就稍微多一点了，比如 控制器、业务模型等 都需要独立到其他目录去，往细一点的，包括服务监听端口，我们也想自己制定
 
 可参考swoole文档
+
 [swoole 的 server 参数解释](https://wiki.swoole.com/wiki/page/14.html)
+
 [swoole 的 server 参数解释](https://wiki.swoole.com/wiki/page/13.html)
 ```
 $app = new Alita\App([
