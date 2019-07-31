@@ -47,7 +47,7 @@ $app->GET("#^/ping/(\d+)$#",function (Request $request,Response $response,$id) {
 });
 ```
 
-GET() 里面是我们的正则公式 ，利用正则分组分配 (\d+) 来捕获我们需要的URL上的参数，然后通过 匿名函数 参数 $id 来进行输出
+GET() 里面是我们的正则公式 (不懂正则的，赶紧去学下，不会很复杂）, 利用正则分组分配 (\d+) 来捕获我们需要的URL上的参数，然后通过 匿名函数 参数 $id 来进行获取
 
 ```
 yehuiming$ curl http://127.0.0.1:9521/ping/999
@@ -78,6 +78,25 @@ $app->DELETE("#^/ping$#",function (Request $request,Response $response) {
 });
 ```
 
+### $_GET  $_POST
+
+Request 代表 HTTP请求对象
+Response 代表 HTTP输出对象
+
+比如  curl http://127.0.0.1/ping?id=6666
+
+```
+$app->GET("#^/ping$#",function (Request $request,Response $response) {
+
+    return $request->input('id');
+//    return "就那么简单的启动了";
+});
+```
+
+$_GET 和 $_POST 统一使用 $request->input 来获取
+
+
+
 对于大一点的项目，可能我们需要定制的东西就稍微多一点了，下面我们来完整的介绍
 如果想更换端口
 
@@ -105,5 +124,4 @@ $app->startInitialize(function () {
 });
 
 ```
-
 
