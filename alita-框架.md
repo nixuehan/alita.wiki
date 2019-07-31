@@ -51,3 +51,28 @@ GET() 里面是我们的正则公式 ，利用正则分组分配 (\d+) 来捕获
 yehuiming$ curl http://127.0.0.1/ping/999
 999
 ```
+
+那 post delete put patch 等同理
+
+```
+$app->POST("#^/ping$#",function (Request $request,Response $response) {
+
+
+});
+
+$app->PATCH("#^/ping$#",function (Request $request,Response $response) {
+
+
+});
+
+$app->PUT("#^/ping$#",function (Request $request,Response $response) {
+
+
+});
+
+$app->DELETE("#^/ping$#",function (Request $request,Response $response) {
+
+
+});
+```
+
