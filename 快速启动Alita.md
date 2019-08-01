@@ -668,3 +668,7 @@ class Home extends BaseController
 
 Events->emit('事件名',[参数])   * 事件名我们已经在 main.php 里定义
 
+
+//TODO
+命令行
+批量测试脚本
