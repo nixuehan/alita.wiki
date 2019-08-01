@@ -592,4 +592,79 @@ $cache = Service::Request();
 
 # 事件
 
-events
+alita框架默认已经支持事件。能更好的解耦模块
+
+main.php 里我们提前设置一下 事件以及对应的触发实体
+
+```
+$app->events(function () {
+    return [
+        'payment' => [
+            \Application\Events\Payment::class,
+        ]
+    ];
+});
+```
+
+payment 是事件名
+
+\Application\Events\Payment  是我们提前编写好的一个事件类
+
+我们在 Application 目录里 建好 Events (目录名随意..  只要在 Application目录下就好，为啥？ 因为这个目录我们已经加入了 composer psr-4, 那么在 实例化类的时候 很方便对吧)
+
+```
+<?php
+namespace Application\Events;
+
+use Alita\Event;
+
+class Payment implements Event
+{
+    public function handle(array $params)
+    {
+        return $params;
+    }
+}
+```
+
+只是简单的返回了 传入的参数
+
+然后我们就可以在控制器或者模型里任意调用了
+
+```
+<?php
+namespace Application\Controllers;
+
+use Alita\BaseController;
+use Alita\Service;
+
+class Home extends BaseController
+{
+    public function index()
+    {
+        return $this->Request->get('myName');
+    }
+
+    public function profile()
+    {
+        $profile = new \Application\Models\Home();
+
+        return $profile->getPlayer();
+    }
+
+    //支付
+    public function payment()
+    {
+        //初始化事件类
+        $events = Service::Events();
+
+        return $events->emit('payment',[
+            'orderID' => 'alita2019'
+        ]);
+    }
+}
+```
+
+
+Events->emit('事件名',[参数])   * 事件名我们已经在 main.php 里定义
+
