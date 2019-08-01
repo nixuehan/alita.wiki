@@ -669,6 +669,18 @@ class Home extends BaseController
 Events->emit('事件名',[参数])   * 事件名我们已经在 main.php 里定义
 
 
+# http周期 开始和结束hook
+
+```
+$app->before(function (Request $request,Response $response) {
+   $response->abort("http开始");
+});
+
+$app->after(function (Request $request,Response $response) {
+    $response->abort("http结束");
+});
+```
+
 //TODO
 命令行
 批量测试脚本
