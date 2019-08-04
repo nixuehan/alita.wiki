@@ -1,45 +1,48 @@
 ## 快速启动 alita
 
-首先项目根目录 composer 来安装 Alita 框架
+composer 来安装 Alita 框架
 
-```composer require nixuehan/alita```
+有两种方式：
 
-然后在项目根目录写下面这段代码：
-
-main.php
-
+第一种方式：
 ```
-<?php
-use Alita\Request;
-use Alita\Response;
-
-require (__DIR__ . "/vendor/autoload.php");
-
-$app = new Alita\App();
-
-$app->GET("#^/ping$#",function (Request $request,Response $response) {
-    return "就那么简单的启动了";
-});
-
-$app->Run();
-
-
+composer require nixuehan/alita-init
 ```
-在控制台运行
-`php main.php`
 
-输出如下：
+第二种方式：
+....  比较麻烦
 
-```Alita Server Alpha.0.0.4 Started ....```
 
+然后就可以看到项目目录结构都已经给你设置好了
+
+alita.php  和 mini.php  都是启动文件
+
+如果只是想写个小工具, 那么
+```
+php mini.php
+```
+
+然后访问
+```
+yehuiming$ curl http://127.0.0.1:9521/hello
+```
+
+
+如果项目稍大的
+```
+php alita.php
+```
+
+然后访问
+```
+yehuiming$ curl http://127.0.0.1:9521/v0.1/hello
+```
+
+自己看下源代码就知道区别了。不细说了
 
 swoole 默认监听 本地地址的9521端口
 
-然后我们请求下
-```
-yehuiming$ curl http://127.0.0.1:9521/ping
-就那么简单的启动了
-```
+我们看下  mini.php 
 
 带参数
 ```
@@ -151,8 +154,46 @@ $app->startInitialize(function () {
 
 ```
 
-对于大一点的项目。
-可能我们需要定制的东西就稍微多一点了，比如 控制器、业务模型等 都需要独立到其他目录去
+或者 可以项目根目录创建个 .env.php  文件
+
+```
+<?php
+return [
+    'server' => [
+        'host' => '',
+        'port' => 9521,
+        'daemonize'             => false,
+        'dispatch_mode'         => 3,
+        'reactor_num'           => function_exists('\swoole_cpu_num') ? \swoole_cpu_num() * 2 : 1,
+        'worker_num'            => 4,
+        'max_request'           => 100000,
+        'open_tcp_nodelay'      => false,
+        'pid_file'              => realpath(__DIR__) . '/Runtime/swoole.pid',
+        'log_file'              => realpath(__DIR__) . '/Runtime/swoole.log',
+        'request_slowlog_file'  => realpath(__DIR__) . '/Runtime/swoole.log',
+        'log_level'             => 4,
+        'buffer_output_size'    => 16 * 1024 * 1024,
+        'socket_buffer_size'    => 128 * 1024 * 1024,
+        'package_max_length'    => 4 * 1024 * 1024,
+        'reload_async'          => true,
+        'max_wait_time'         => 60,
+        'enable_reuse_port'     => true,
+        'open_cpu_affinity'     => false,
+        'tcp_fastopen'          => false,
+        'enable_static_handler' => false,
+    ]
+];
+```
+
+这样可以 线上跑 自己的.env.php 文件了 区分开发和生产环境
+
+
+如果是直接通过
+```
+composer require nixuehan/alita
+```
+来安装 那么 alita 就只是一个库而已。
+可能我们需要定制的东西就稍微多一点了，比如 控制器、业务模型等 都需要独立到其他目录去(我们安装的时候其实已经自定帮创建了)
 
 ## 控制器和业务模型
 
@@ -405,22 +446,6 @@ $app->process([
     "system" => ['log'],
 ]);
 
-$app->setting(function () {
-    return [
-        'mysql' => [
-            'host'        => 'mysql',
-            'port'        => '3306',
-            'user'        => 'root',
-            'password'    => '1',
-            'database'    => 'wanda',
-            'timeout'     => 10,
-            'charset'     => 'utf8mb4',
-            'strict_type' => true,
-            'fetch_mode'  => true,
-        ],
-    ];
-});
-
 $app->Run();
 
 ```
@@ -505,22 +530,6 @@ $app->process([
     "system" => ['log','cache'],
 ]);
 
-$app->setting(function () {
-    return [
-        'mysql' => [
-            'host'        => 'mysql',
-            'port'        => '3306',
-            'user'        => 'root',
-            'password'    => '1',
-            'database'    => 'wanda',
-            'timeout'     => 10,
-            'charset'     => 'utf8mb4',
-            'strict_type' => true,
-            'fetch_mode'  => true,
-        ],
-    ];
-});
-
 $app->Run();
 
 ```
@@ -568,7 +577,7 @@ $app->getMode() == 'dev'
 main.php
 
 ```
-$app->Service([
+$app->singleton([
     'Cache' => function() {
         return new stdClass();
     },
@@ -578,7 +587,7 @@ $app->Service([
 也可以
 
 ```
-$app->Service([
+$app->singleton([
     'Cache' => \Application\Service\Cache::class,
 ]);
 ```
@@ -586,7 +595,7 @@ $app->Service([
 定义以后， 就可以在 其他地方随意调用了，对象生命周期是一个http周期
 
 ```
-$cache = Service::Request();
+$cache = Singleton::Request();
 ```
 
 
@@ -690,28 +699,6 @@ $app->after(function (Request $request,Response $response) {
 require (__DIR__ . "/vendor/autoload.php");
 
 $console = (new \Alita\App())->getConsole($argc,$argv);
-
-$console->setting(function () {
-    return [
-        'mysql' => [
-            'host'        => 'mysql',
-            'port'        => '3306',
-            'user'        => 'root',
-            'password'    => '1',
-            'database'    => 'wanda',
-            'timeout'     => 10,
-            'charset'     => 'utf8mb4',
-            'strict_type' => true,
-            'fetch_mode'  => true,
-        ],
-        'redis' => [
-            'host'     => 'redis',
-            'port'     => '6379',
-            'database' => 0,
-            'password' => null,
-        ],
-    ];
-});
 
 $console->run();
 ```
