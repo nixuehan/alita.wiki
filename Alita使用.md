@@ -341,7 +341,7 @@ $app = new Alita\App([
 //当设置了mysql的信息后， 会自动创建 mysql连接池。
 //连接池 使用的是 [connection-pool](https://packagist.org/packages/open-smf/connection-pool) 库  稳当靠谱
 
-$app->setting(function () {
+$app->mysql(function () {
     return [
         'mysql' => [
             'host'        => 'mysql',
