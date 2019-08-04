@@ -126,6 +126,32 @@ $app->GET("#^/ping$#",function (Request $request,Response $response) {
 $_GET 和 $_POST 统一使用 $request->input 来获取
 
 
+## 验证
+
+```
+        $error = $this->Request->validation([
+            'avatar' => 'require',
+            'player_name' => 'gt:2',
+            'company_id' => 'int', //公司id
+            'abbr' => '文旅人有限公司', //公司简称
+            'title' => 'require',
+            'tag_id' => 0, //行业id
+            'city' => 'int',//城市
+            'phone1' => 'int:11',
+            'phone2' => 'int:11',
+            'mail' => 'email',
+            'wechat' => '',
+            'qq' => 'int',
+        ]);
+
+        if ($error) {
+            $this->Response->debug($error);
+        }
+
+        $input = $this->Request->input();
+
+        return $input;
+```
 ## alita服务设置
 
 可参考swoole文档
