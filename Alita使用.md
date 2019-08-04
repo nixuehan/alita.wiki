@@ -645,7 +645,7 @@ class Payment implements Event
 namespace Application\Controllers;
 
 use Alita\BaseController;
-use Alita\Service;
+use Alita\Singleton;
 
 class Home extends BaseController
 {
@@ -665,7 +665,7 @@ class Home extends BaseController
     public function payment()
     {
         //初始化事件类
-        $events = Service::Events();
+        $events = Singleton::Events();
 
         return $events->emit('payment',[
             'orderID' => 'alita2019'
