@@ -6,7 +6,7 @@ composer 来安装 Alita 框架
 
 第一种方式：
 ```
-composer require nixuehan/alita-init
+ composer create-project  nixuehan/alita-init
 ```
 
 第二种方式：
